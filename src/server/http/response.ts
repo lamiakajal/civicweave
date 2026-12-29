@@ -12,7 +12,8 @@ export type ApiErrorCode =
   | "not_found"
   | "conflict"
   | "rate_limited"
-  | "internal_error";
+  | "internal_error"
+  | "service_unavailable";
 
 const ERROR_STATUS: Record<ApiErrorCode, number> = {
   bad_request: 400,
@@ -23,6 +24,7 @@ const ERROR_STATUS: Record<ApiErrorCode, number> = {
   conflict: 409,
   rate_limited: 429,
   internal_error: 500,
+  service_unavailable: 503,
 };
 
 const NO_STORE = { "Cache-Control": "no-store" };

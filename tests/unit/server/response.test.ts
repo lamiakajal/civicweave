@@ -21,6 +21,7 @@ describe("API response helpers", () => {
     expect(fail("forbidden", "no").status).toBe(403);
     expect(fail("not_found", "no").status).toBe(404);
     expect(fail("internal_error", "no").status).toBe(500);
+    expect(fail("service_unavailable", "no").status).toBe(503);
   });
 
   it("returns an error envelope with optional details", async () => {
