@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PriorityBadge, StatusBadge } from "@/components/issues/status-badge";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { regional } from "@/config/site";
+import { formatDate } from "@/lib/format";
+import { hasPermission } from "@/domain/roles";
 import { CATEGORY_LABELS, ISSUE_STATUSES, ROLE_LABELS, STATUS_LABELS, formatReferenceCode, type Role } from "@/domain";
 import { requireUser } from "@/server/auth/session";
 import { getDashboardData } from "@/server/services/dashboard";
@@ -13,7 +16,7 @@ const SCOPE_TEXT: Record<Role, { heading: string; description: string; empty: st
   citizen: {
     heading: "Your reports",
     description: "Reports you have submitted.",
-    empty: "You have not submitted any reports yet. Reporting opens in the next phase.",
+    empty: "You have not submitted any reports yet. Use “Report an issue” to send your first one.",
   },
   maintenance_staff: {
     heading: "Your assigned work",
@@ -32,8 +35,6 @@ const SCOPE_TEXT: Record<Role, { heading: string; description: string; empty: st
   },
 };
 
-const dateFormat = new Intl.DateTimeFormat(regional.locale, { dateStyle: "medium", timeZone: regional.timeZone });
-
 export default async function DashboardPage() {
   const user = await requireUser();
   const data = await getDashboardData(user);
@@ -45,6 +46,13 @@ export default async function DashboardPage() {
       <header className="space-y-1">
         <h1 className="text-3xl font-bold">Welcome, {firstName}</h1>
         <p className="text-muted-foreground">{ROLE_LABELS[user.role]} dashboard</p>
+        {hasPermission(user.role, "issues:create") && (
+          <p className="pt-2">
+            <Link href="/report/new" className={buttonVariants()}>
+              Report an issue
+            </Link>
+          </p>
+        )}
       </header>
 
       <section aria-labelledby="overview-heading" className="space-y-4">
@@ -105,12 +113,13 @@ export default async function DashboardPage() {
           </h2>
           <ul className="space-y-2">
             {data.recent.map((issue) => (
-              <li key={issue.id} className="rounded-xl border border-border bg-surface p-4">
+              <li key={issue.id}>
+                <Link href={`/issues/${issue.id}`} className="block rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-xs text-muted-foreground">
                       {formatReferenceCode(issue.referenceNumber)} · {CATEGORY_LABELS[issue.category]} ·{" "}
-                      {dateFormat.format(new Date(issue.createdAt))}
+                      {formatDate(issue.createdAt)}
                     </p>
                     <p className="font-medium">{issue.title}</p>
                   </div>
@@ -119,9 +128,15 @@ export default async function DashboardPage() {
                     <PriorityBadge priority={issue.priority} />
                   </div>
                 </div>
+                </Link>
               </li>
             ))}
           </ul>
+          <p>
+            <Link href="/reports" className="text-sm text-accent-text underline underline-offset-4">
+              See all reports
+            </Link>
+          </p>
         </section>
       )}
     </div>
