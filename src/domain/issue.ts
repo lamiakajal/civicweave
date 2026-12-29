@@ -104,3 +104,10 @@ export function getAvailableTransitions(status: IssueStatus, role: Role): Transi
 export function isTerminalStatus(status: IssueStatus): boolean {
   return !TRANSITIONS.some((rule) => rule.from === status);
 }
+
+const REFERENCE_PREFIX = "CW";
+
+/** Human-friendly public reference, for example CW-000042. */
+export function formatReferenceCode(sequence: number): string {
+  return `${REFERENCE_PREFIX}-${String(sequence).padStart(6, "0")}`;
+}
