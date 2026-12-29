@@ -6,3 +6,4 @@ export { LocationModel } from "./location";
 export { StatusHistoryModel } from "./status-history";
 export { TaskModel } from "./task";
 export { UserProfileModel } from "./user-profile";
+export { UploadModel } from "./upload";
