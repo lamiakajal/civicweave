@@ -11,6 +11,7 @@ import {
   type Role,
   type TaskStatus,
 } from "@/domain";
+import { DEMO_EMAILS } from "@/config/demo";
 
 /**
  * Deterministic sample-data generator. It performs no I/O: the seed script turns
@@ -118,12 +119,7 @@ export interface SeedData {
   duplicatePairs: { originalKey: string; duplicateKey: string }[];
 }
 
-export const DEMO_EMAILS = {
-  admin: "admin.demo@sample.civicweave.test",
-  manager: "manager.demo@sample.civicweave.test",
-  staff: "staff.demo@sample.civicweave.test",
-  citizen: "citizen.demo@sample.civicweave.test",
-} as const;
+export { DEMO_EMAILS };
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
