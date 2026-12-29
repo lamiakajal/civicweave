@@ -1,12 +1,13 @@
 import "server-only";
 import { Types } from "mongoose";
 import { ISSUE_STATUSES, type IssueCategory, type IssuePriority, type IssueStatus } from "@/domain";
-import { getIssueScope, type IssueScope } from "@/server/auth/scope";
+import { getIssueScope } from "@/server/auth/scope";
 import type { CurrentUser } from "@/server/auth/types";
 import { connectToDatabase } from "@/server/db/connection";
 import { DepartmentModel } from "@/server/db/models/department";
 import { IssueModel } from "@/server/db/models/issue";
 import { UserProfileModel } from "@/server/db/models/user-profile";
+import { scopeToFilter } from "./scope-filter";
 
 export interface DashboardIssue {
   id: string;
@@ -26,25 +27,9 @@ export interface DashboardData {
   extras: { label: string; value: string }[];
 }
 
-/** Translates a role-level scope into a database filter. null means no access. */
-function toFilter(scope: IssueScope): Record<string, unknown> | null {
-  switch (scope.kind) {
-    case "all":
-      return {};
-    case "reporter":
-      return { reporterId: new Types.ObjectId(scope.profileId) };
-    case "department":
-      return { departmentId: new Types.ObjectId(scope.departmentId) };
-    case "assignee":
-      return { assigneeId: new Types.ObjectId(scope.profileId) };
-    default:
-      return null;
-  }
-}
-
 export async function getDashboardData(user: CurrentUser): Promise<DashboardData> {
   const emptyCounts = Object.fromEntries(ISSUE_STATUSES.map((s) => [s, 0])) as Record<IssueStatus, number>;
-  const filter = toFilter(getIssueScope(user));
+  const filter = scopeToFilter(getIssueScope(user));
   if (!filter) return { total: 0, open: 0, byStatus: emptyCounts, recent: [], extras: [] };
 
   await connectToDatabase();

@@ -31,3 +31,4 @@ git checkout -b phase-N/<topic>
 | 1 | [phase-1-commits.md](phase-1-commits.md) (pushed directly to `main`) |
 | 2 | [phase-2-commits.md](phase-2-commits.md) (branch `phase-2/database-and-seed`) |
 | 3 | [phase-3-commits.md](phase-3-commits.md) (branch `phase-3/authentication-and-roles`) |
+| 4 | [phase-4-commits.md](phase-4-commits.md) (branch `phase-4/citizen-reporting`) |

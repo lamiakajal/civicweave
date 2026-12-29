@@ -12,7 +12,7 @@ Maps every requirement of the assignment brief (source: *PROJECT 01 — CivicPul
 | --- | --- | --- | --- | --- | --- |
 | R1 | Four roles: Admin, Department Manager, Maintenance Staff, Citizen | O | `src/domain/roles.ts` | 1 | Done |
 | R2 | Permission matrix per role | O | `src/domain/roles.ts` (role level), `src/server/auth/access.ts`, `scope.ts` (scope level) | 1 / 3 | Done |
-| R3 | Citizens manage only their own reports | O | Scope rule `getIssueScope` (done), issue services and `/api/v1/issues` | 3 / 4 | Partial |
+| R3 | Citizens manage only their own reports | O | `getIssueScope`, `scopeToFilter`, issue services | 3 / 4 | Done |
 | R4 | Staff update only assigned tasks | O | Server service assignment checks, `/api/v1/tasks` | 6 | Planned |
 | R5 | Managers manage only their own department's issues | O | Scope rule `getIssueScope` (done), issue services | 3 / 5 | Partial |
 | R6 | Only authorized users verify or close reports | O | `src/domain/issue.ts` transitions + server enforcement | 1 / 5 | Partial |
@@ -34,17 +34,17 @@ Maps every requirement of the assignment brief (source: *PROJECT 01 — CivicPul
 
 | ID | Requirement | Scope | Where it lives | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
-| B1 | Title, description, category, image, address, GPS, date, reporter, status | O | Issue model (`src/server/db/models/issue.ts`), `/report/new` | 2 / 4 | Partial |
+| B1 | Title, description, category, image, address, GPS, date, reporter, status | O | Issue model, `/report/new`, `POST /api/v1/issues` | 2 / 4 | Done |
 | B2 | Six categories | O | `ISSUE_CATEGORIES` in `src/domain/issue.ts` | 1 | Done |
-| B3 | Image upload and preview | O / A | Upload endpoint, form preview | 4 | Planned |
-| B4 | GPS and image validation | O | `src/domain/geo.ts` (GPS rules done), upload validation | 1 / 4 | Partial |
-| B5 | Address search or movable pin when GPS is unavailable | A | Report form map picker | 4 / 7 | Planned |
+| B3 | Image upload and preview | O / A | `POST /api/v1/uploads`, `PhotoUploader` | 4 | Done |
+| B4 | GPS and image validation | O | `src/domain/geo.ts`, `detectImageType`, Zod schemas | 1 / 4 | Done |
+| B5 | Address search or movable pin when GPS is unavailable | A | Manual coordinates and address field (done); movable map pin follows with the map | 4 / 7 | Partial |
 
 ## C. Issue management (brief §3C)
 
 | ID | Requirement | Scope | Where it lives | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
-| C1 | All issues list, issue details page | O | `/manager/issues`, `/issues/[id]` | 5 | Planned |
+| C1 | All issues list, issue details page | O | `/reports` (scoped list), `/issues/[id]`; manager actions in Phase 5 | 4 / 5 | Partial |
 | C2 | Issue verification | O | `/api/v1/issues/[id]/verify` | 5 | Planned |
 | C3 | Priority assignment (Low, Normal, High, Urgent) | O / A | `ISSUE_PRIORITIES`, priority endpoint | 1 / 5 | Partial |
 | C4 | Department assignment | O | Assignment endpoint | 5 | Planned |
@@ -67,9 +67,9 @@ Maps every requirement of the assignment brief (source: *PROJECT 01 — CivicPul
 | ID | Requirement | Scope | Where it lives | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
 | E1 | Interactive map of reported issues | O | `/map`, Leaflet | 7 | Planned |
-| E2 | GPS-based locations | O | Coordinates validated by `src/domain/geo.ts` | 1 / 4 | Partial |
+| E2 | GPS-based locations | O | Browser GPS in `LocationField`, validated by `src/domain/geo.ts` | 1 / 4 | Done |
 | E3 | Location filtering | O | Map and list filters | 7 | Planned |
-| E4 | Nearby issue detection | O | MongoDB `2dsphere` index (done), nearby query | 2 / 7 | Partial |
+| E4 | Nearby issue detection | O | `2dsphere` index, `GET /api/v1/issues/nearby`, shown on the report form | 2 / 4 | Done |
 | E5 | Area-wise distribution | O | Map and analytics | 7 / 8 | Planned |
 | E6 | Category-based markers | O | Marker styles per category | 7 | Planned |
 | E7 | Heatmap | B | Map layer | 7 | Planned |
@@ -91,8 +91,8 @@ Maps every requirement of the assignment brief (source: *PROJECT 01 — CivicPul
 | --- | --- | --- | --- | --- |
 | V1 | Advanced search and filtering, date range, priority filter | O | 5 | Planned |
 | V2 | Debounced search | O | 5 | Planned |
-| V3 | Sorting and server-side pagination | O | 5 | Planned |
-| V4 | Form validation (Zod, shared client and server) | O | 3–4 | Partial |
+| V3 | Sorting and server-side pagination | O | 4 / 5 | Partial |
+| V4 | Form validation (Zod, shared client and server) | O | 3–4 | Done |
 | V5 | Notification system | O | 9 | Planned |
 | V6 | Activity history | O | 5 / 9 | Planned |
 | V7 | Responsive dashboard | O | 1 → all | Partial |
@@ -130,8 +130,8 @@ All seeded data is generated and labeled as sample data.
 | Landing | `/` | 1 | Done |
 | Login and registration | `/login`, `/register` | 3 | Done |
 | Citizen dashboard | `/dashboard` | 3 | Done |
-| Create issue | `/report/new` | 4 | Planned |
-| My reports | `/reports` | 4 | Planned |
+| Create issue | `/report/new` | 4 | Done |
+| My reports | `/reports` | 4 | Done |
 | Issue details | `/issues/[id]` | 5 | Planned |
 | Department dashboard | `/manager` | 5 | Planned |
 | Issue management | `/manager/issues` | 5 | Planned |

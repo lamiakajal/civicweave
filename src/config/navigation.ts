@@ -1,3 +1,5 @@
+import { hasPermission, type Role } from "@/domain/roles";
+
 export interface NavItem {
   href: string;
   label: string;
@@ -15,7 +17,17 @@ export const authNav = {
 } as const;
 
 /** Links shown inside the signed-in application. Only pages that exist are listed. */
-export const appNav: readonly NavItem[] = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/settings", label: "Profile settings" },
-];
+export function getAppNav(role: Role): NavItem[] {
+  const reportsLabel: Record<Role, string> = {
+    citizen: "My reports",
+    maintenance_staff: "Assigned issues",
+    department_manager: "Department reports",
+    admin: "All reports",
+  };
+  return [
+    { href: "/dashboard", label: "Dashboard" },
+    ...(hasPermission(role, "issues:create") ? [{ href: "/report/new", label: "Report an issue" }] : []),
+    { href: "/reports", label: reportsLabel[role] },
+    { href: "/settings", label: "Profile settings" },
+  ];
+}
