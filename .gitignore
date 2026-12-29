@@ -18,6 +18,7 @@ test-results/
 
 # local uploads and tooling
 uploads/
+.uploads/
 .vercel/
 *.tsbuildinfo
 
