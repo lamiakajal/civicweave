@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Deep Navy #0B1220 and Teal #14B8A6 are the brand colors.
+ * Teal on white is too faint for body text, so text-sized teal uses
+ * --accent-text, which is darker in light mode and lighter in dark mode.
+ */
+:root {
+  --background: #f8fafc;
+  --foreground: #0b1220;
+  --surface: #ffffff;
+  --muted: #eef2f7;
+  --muted-foreground: #475569;
+  --border: #dbe3ee;
+  --ring: #0f766e;
+
+  --navy: #0b1220;
+  --primary: #14b8a6;
+  --primary-hover: #0d9488;
+  --primary-foreground: #0b1220;
+  --accent-text: #0f766e;
+
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --success-text: #166534;
+  --warning: #f59e0b;
+  --warning-soft: #fef3c7;
+  --warning-text: #92400e;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --danger-text: #991b1b;
+  --info: #2563eb;
+  --info-soft: #dbeafe;
+  --info-text: #1e40af;
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #e6edf7;
+  --surface: #111b2e;
+  --muted: #17233a;
+  --muted-foreground: #9fb0c8;
+  --border: #243452;
+  --ring: #2dd4bf;
+
+  --primary-hover: #2dd4bf;
+  --accent-text: #2dd4bf;
+
+  --success-soft: rgb(22 163 74 / 0.18);
+  --success-text: #86efac;
+  --warning-soft: rgb(245 158 11 / 0.18);
+  --warning-text: #fcd34d;
+  --danger-soft: rgb(220 38 38 / 0.2);
+  --danger-text: #fca5a5;
+  --info-soft: rgb(37 99 235 / 0.22);
+  --info-text: #93c5fd;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-text: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-text: var(--warning-text);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-text: var(--danger-text);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-text: var(--info-text);
+
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading:
+    var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
