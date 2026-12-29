@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
-import { appNav } from "@/config/navigation";
+import { getAppNav } from "@/config/navigation";
 import { ROLE_LABELS, type Role } from "@/domain";
 import { Logo } from "./logo";
 import { AppNav } from "./app-nav";
@@ -33,7 +33,7 @@ export function AppShell({ user, children }: AppShellProps) {
         </Container>
       </header>
       <Container className="grid flex-1 gap-6 py-6 md:grid-cols-[13rem_minmax(0,1fr)]">
-        <AppNav items={appNav} />
+        <AppNav items={getAppNav(user.role)} />
         <main id="main" className="min-w-0">
           {children}
         </main>
