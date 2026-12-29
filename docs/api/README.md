@@ -75,15 +75,63 @@ Errors: `400 bad_request` (not JSON), `401 unauthenticated`, `403 forbidden`, `4
 
 Sign-up, sign-in, sign-out, session and password change are provided by BetterAuth under `/api/auth`, outside the `/api/v1` namespace because the library owns that path. The web app uses them through the BetterAuth client.
 
+### `POST /api/v1/uploads`
+
+Uploads one photo as `multipart/form-data` (field `file`). Citizens only. JPEG, PNG or WebP, up to 4 MB; the type is verified from the file content, not the name. Limits: 30 uploads per hour and 12 unattached photos per user.
+
+```json
+{ "data": { "id": "665f…", "url": "https://…", "contentType": "image/jpeg", "sizeBytes": 183422 } }
+```
+
+Errors: `401`, `403`, `422 validation_failed` (empty, too large or not an image), `429 rate_limited`, `503 service_unavailable` (storage not configured).
+
+### `POST /api/v1/issues`
+
+Submits a report. Citizens only. The report is routed to the department that owns the category, starts as `submitted`, and a history entry is written in the same transaction.
+
+```json
+{
+  "category": "road_damage",
+  "title": "Deep pothole near the bus stop",
+  "description": "The hole is wide enough to damage tyres.",
+  "address": "Near Riverside Market Junction",
+  "latitude": 23.7806,
+  "longitude": 90.407,
+  "attachmentIds": ["665f…"]
+}
+```
+
+Response `201`: `{ "data": { "id": "…", "referenceNumber": 121, "referenceCode": "CW-000121" } }`. Errors: `422 validation_failed` with per-field `details`; `503` when no department can receive the report.
+
+### `GET /api/v1/issues`
+
+Lists the issues the caller may see: a citizen's own reports, a manager's department, a staff member's assigned issues, or all issues for an admin. Query parameters: `page` (default 1), `pageSize` (5 to 50, default 10), `status`, `category`, `q` (partial title or address, or a reference like `CW-000042`), `sort` (`newest` or `oldest`).
+
+```json
+{ "data": [ { "id": "…", "referenceCode": "CW-000042", "title": "…", "status": "assigned", "priority": "high", "category": "drainage", "address": "…", "area": "…", "createdAt": "…" } ],
+  "meta": { "page": 1, "pageSize": 10, "total": 37, "totalPages": 4 } }
+```
+
+### `GET /api/v1/issues/{id}`
+
+One issue with its timeline and photos, if it is inside the caller's scope. Out-of-scope and missing issues both return `404`. Citizens never receive internal notes or other people's names; staff, managers and admins do.
+
+### `GET /api/v1/issues/nearby`
+
+Open reports of the same category within 100 m of a point, from the last 30 days. Query: `latitude`, `longitude`, `category`. Returns reference code, title, status, distance and date only.
+
+### `GET /api/v1/uploads/{key}` (development only)
+
+Serves photos stored on local disk in development. It returns `404` in production, where photos are served from Vercel Blob.
+
 ## Planned
 
 | Area | Endpoints | Phase |
 | --- | --- | --- |
 | Users | Admin user management | 6 |
 | Departments | CRUD and deactivate | 6 |
-| Issues | `POST/GET /issues`, `GET /issues/{id}`, `POST /issues/{id}/status`, `/priority`, `/assign`, `/feedback`, `GET /issues/{id}/history`, `GET /issues/nearby` | 4–5 |
+| Issues | `POST /issues/{id}/status`, `/priority`, `/assign`, `/feedback`, `GET /issues/{id}/history` | 5 / 9 |
 | Tasks | `GET /tasks`, `PATCH /tasks/{id}`, notes and completion photos | 6 |
-| Uploads | Validated image upload | 4 |
 | Map | `GET /map/issues` with filters | 7 |
 | Analytics | `GET /analytics/summary`, `/trends`, `/departments` | 8 |
 | Notifications | `GET /notifications`, mark as read | 9 |

@@ -8,7 +8,7 @@ Work ships in phases. Phase 1 lands on `main`; every later phase is developed on
 | 2 | `phase-2/database-and-seed` | MongoDB connection, Mongoose models and indexes, seed script (5 departments, 20+ staff, 30+ locations, 100+ issues), `docs/database.md` | Done |
 | 3 | `phase-3/authentication-and-roles` | BetterAuth, registration and login, role redirects, route protection, profile settings, demo accounts | Done |
 | 4 | `phase-4/citizen-reporting` | Report form with validation, photo upload and preview, GPS, My Reports, public issue details | Next |
-| 5 | `phase-5/issue-management` | Issue queue with search, filters, sorting and server-side pagination; verification, priority, assignment, duplicate suggestions, status history | Planned |
+| 5 | `phase-5/issue-management` | Issue queue with search, filters, sorting and server-side pagination; verification, priority, assignment, duplicate suggestions, status history | Next |
 | 6 | `phase-6/departments-and-teams` | Department and user administration, team workload, staff task flow with notes and completion photos | Planned |
 | 7 | `phase-7/map-and-location` | Leaflet map, category markers, location filters, nearby issues, area distribution, heatmap | Planned |
 | 8 | `phase-8/analytics` | Admin analytics with Recharts: totals, trends, categories, departments, resolution time | Planned |
