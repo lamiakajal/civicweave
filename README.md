@@ -4,7 +4,7 @@
 
 CivicWeave is a full-stack civic issue reporting and community operations platform. Citizens report public infrastructure problems; city departments and maintenance teams verify, assign, track and resolve them in one shared workflow.
 
-> **Status: early development (Phase 3 of 11).** The foundation, design system, shared business rules, database, sample data and authentication are in place. Reporting, issue management, the map and analytics arrive phase by phase. See the [roadmap](docs/roadmap.md) and the [requirements traceability](docs/requirements-traceability.md) for exactly what is finished.
+> **Status: early development (Phase 4 of 11).** The foundation, design system, shared business rules, database, sample data, authentication and citizen reporting are in place. Issue management, the map and analytics arrive phase by phase. See the [roadmap](docs/roadmap.md) and the [requirements traceability](docs/requirements-traceability.md) for exactly what is finished.
 >
 > All data in this project is generated sample data. It is not real city data, and the project is not affiliated with any government.
 
@@ -35,6 +35,7 @@ Issue workflow: `Submitted → Under Review → Assigned → In Progress → Res
 - A deterministic seed script that loads 120 generated issues, 5 departments, 25 maintenance staff and 30 locations
 - Registration, sign-in and sign-out with BetterAuth; protected routes; server-enforced role permissions and data scope (see [`docs/security.md`](docs/security.md))
 - A signed-in application shell with a role-aware dashboard (real counts from the database) and profile settings
+- Citizen reporting: validated report form, GPS or manual coordinates, photo upload with in-browser resizing, similar-reports-nearby hint, a searchable and paginated reports list, and an issue page with a status timeline
 - Linting, formatting, tests and a CI workflow
 
 ## Tech stack
@@ -82,6 +83,10 @@ npm run db:seed
 4. Check the connection at <http://localhost:3000/api/v1/health/database>; it should report `"database": "ok"`.
 
 Use `npm run db:seed:reset` to clear this app's collections and reload the data.
+
+### Photo storage
+
+In development photos are saved to a local `.uploads` folder (ignored by Git) and no setup is needed. In production, create a Blob store in your Vercel project and set `BLOB_READ_WRITE_TOKEN`; without it uploads are disabled and reports can still be submitted without photos.
 
 ### Authentication and demo accounts
 
