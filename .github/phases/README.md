@@ -29,3 +29,4 @@ git checkout -b phase-N/<topic>
 | Phase | Plan |
 | --- | --- |
 | 1 | [phase-1-commits.md](phase-1-commits.md) (pushed directly to `main`) |
+| 2 | [phase-2-commits.md](phase-2-commits.md) (branch `phase-2/database-and-seed`) |

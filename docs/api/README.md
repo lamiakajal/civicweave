@@ -26,6 +26,7 @@ Failure:
 | `validation_failed` | 422 |
 | `rate_limited` | 429 |
 | `internal_error` | 500 |
+| `service_unavailable` | 503 |
 
 Responses send `Cache-Control: no-store`. Lists will use `page`, `pageSize`, `sort` and filter query parameters, with totals in `meta`.
 
@@ -45,6 +46,10 @@ Liveness check. No authentication.
   }
 }
 ```
+
+### `GET /api/v1/health/database`
+
+Readiness check. No authentication. Returns `{ "data": { "database": "not_configured" } }` when `MONGODB_URI` is unset, `{ "data": { "database": "ok" } }` when the database answers a ping, and a `503 service_unavailable` error when it does not. Connection details are never returned.
 
 ## Planned
 

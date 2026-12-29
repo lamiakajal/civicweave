@@ -4,7 +4,7 @@
 
 CivicWeave is a full-stack civic issue reporting and community operations platform. Citizens report public infrastructure problems; city departments and maintenance teams verify, assign, track and resolve them in one shared workflow.
 
-> **Status: early development (Phase 1 of 11).** The foundation, design system and shared business rules are in place. Authentication, reporting, the map and analytics arrive phase by phase. See the [roadmap](docs/roadmap.md) and the [requirements traceability](docs/requirements-traceability.md) for exactly what is finished.
+> **Status: early development (Phase 2 of 11).** The foundation, design system, shared business rules, database models and sample data are in place. Authentication, reporting, the map and analytics arrive phase by phase. See the [roadmap](docs/roadmap.md) and the [requirements traceability](docs/requirements-traceability.md) for exactly what is finished.
 >
 > All data in this project is generated sample data. It is not real city data, and the project is not affiliated with any government.
 
@@ -31,11 +31,13 @@ Issue workflow: `Submitted → Under Review → Assigned → In Progress → Res
 - Shared, unit-tested domain rules: roles and permission matrix, issue workflow transitions, categories, priorities, GPS validation and distance helpers
 - Versioned API conventions with a consistent response envelope and `GET /api/v1/health`
 - Environment validation, security headers, robots and sitemap
+- MongoDB models and indexes (departments, profiles, locations, issues, status history, tasks, feedback) with a documented [database design](docs/database.md)
+- A deterministic seed script that loads 120 generated issues, 5 departments, 25 maintenance staff and 30 locations
 - Linting, formatting, tests and a CI workflow
 
 ## Tech stack
 
-Next.js (App Router), React, TypeScript, Tailwind CSS, Zod, Vitest, ESLint, Prettier. Planned: MongoDB with Mongoose, BetterAuth, Leaflet with OpenStreetMap, Recharts. See [`docs/decisions.md`](docs/decisions.md) for the reasoning and trade-offs.
+Next.js (App Router), React, TypeScript, Tailwind CSS, MongoDB with Mongoose, Zod, Vitest, ESLint, Prettier. Planned: BetterAuth, Leaflet with OpenStreetMap, Recharts. See [`docs/decisions.md`](docs/decisions.md) for the reasoning and trade-offs.
 
 ## Architecture
 
@@ -63,7 +65,21 @@ cp .env.example .env.local   # on Windows PowerShell: Copy-Item .env.example .en
 npm run dev
 ```
 
-Open <http://localhost:3000>. The current phase needs no database or secrets. `.env.local` is ignored by Git; never commit real credentials.
+Open <http://localhost:3000>. The pages work without a database; the database features need the setup below. `.env.local` is ignored by Git; never commit real credentials.
+
+### Database and sample data
+
+1. Create a free MongoDB Atlas cluster and a database user, and allow your IP address in Network Access.
+2. Put the connection string in `.env.local` as `MONGODB_URI`.
+3. Load the sample data:
+
+```bash
+npm run db:seed
+```
+
+4. Check the connection at <http://localhost:3000/api/v1/health/database>; it should report `"database": "ok"`.
+
+Use `npm run db:seed:reset` to clear this app's collections and reload the data.
 
 ### Scripts
 
@@ -75,11 +91,12 @@ Open <http://localhost:3000>. The current phase needs no database or secrets. `.
 | `npm run typecheck` | TypeScript check |
 | `npm test` | Unit tests (Vitest) |
 | `npm run check` | Lint, typecheck and tests together |
+| `npm run db:seed` / `npm run db:seed:reset` | Load or reload generated sample data |
 | `npm run format` | Format with Prettier |
 
 ### Environment variables
 
-See [`.env.example`](.env.example). `MONGODB_URI` and `BETTER_AUTH_*` become required in Phases 2 and 3; `NEXT_PUBLIC_APP_URL` sets canonical URLs and the sitemap.
+See [`.env.example`](.env.example). `MONGODB_URI` is needed for database features and the seed, `BETTER_AUTH_*` becomes required in Phase 3; `NEXT_PUBLIC_APP_URL` sets canonical URLs and the sitemap.
 
 ## Deployment
 

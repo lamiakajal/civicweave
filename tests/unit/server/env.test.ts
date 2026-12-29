@@ -36,4 +36,11 @@ describe("server environment", () => {
     expect(message).toMatch(/BETTER_AUTH_SECRET/);
     expect(message).not.toContain(secret);
   });
+
+  it("coerces optional seed settings to numbers and rejects out-of-range values", () => {
+    const env = parseServerEnv({ SEED_CENTER_LAT: "23.5", SEED_RADIUS_KM: "4" });
+    expect(env.SEED_CENTER_LAT).toBe(23.5);
+    expect(env.SEED_RADIUS_KM).toBe(4);
+    expect(() => parseServerEnv({ SEED_CENTER_LAT: "123" })).toThrow(/SEED_CENTER_LAT/);
+  });
 });

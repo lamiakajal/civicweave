@@ -34,7 +34,7 @@ Maps every requirement of the assignment brief (source: *PROJECT 01 — CivicPul
 
 | ID | Requirement | Scope | Where it lives | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
-| B1 | Title, description, category, image, address, GPS, date, reporter, status | O | Issue model, `/report/new` | 2 / 4 | Planned |
+| B1 | Title, description, category, image, address, GPS, date, reporter, status | O | Issue model (`src/server/db/models/issue.ts`), `/report/new` | 2 / 4 | Partial |
 | B2 | Six categories | O | `ISSUE_CATEGORIES` in `src/domain/issue.ts` | 1 | Done |
 | B3 | Image upload and preview | O / A | Upload endpoint, form preview | 4 | Planned |
 | B4 | GPS and image validation | O | `src/domain/geo.ts` (GPS rules done), upload validation | 1 / 4 | Partial |
@@ -50,7 +50,7 @@ Maps every requirement of the assignment brief (source: *PROJECT 01 — CivicPul
 | C4 | Department assignment | O | Assignment endpoint | 5 | Planned |
 | C5 | Duplicate issue detection (suggestions, human confirmation) | O | Nearby + category + time matching, `isWithinRadius` | 5 | Planned |
 | C6 | Status workflow Submitted → Under Review → Assigned → In Progress → Resolved → Closed | O | `TRANSITIONS` in `src/domain/issue.ts` | 1 | Done |
-| C7 | Every status change stores actor and timestamp; history preserved | O | Status history collection, written in the same transaction as the change | 5 | Planned |
+| C7 | Every status change stores actor and timestamp; history preserved | O | `status_history` collection (model and seed done), written in the same transaction as the change | 2 / 5 | Partial |
 
 ## D. Departments and teams (brief §3D)
 
@@ -69,7 +69,7 @@ Maps every requirement of the assignment brief (source: *PROJECT 01 — CivicPul
 | E1 | Interactive map of reported issues | O | `/map`, Leaflet | 7 | Planned |
 | E2 | GPS-based locations | O | Coordinates validated by `src/domain/geo.ts` | 1 / 4 | Partial |
 | E3 | Location filtering | O | Map and list filters | 7 | Planned |
-| E4 | Nearby issue detection | O | MongoDB `2dsphere` query | 7 | Planned |
+| E4 | Nearby issue detection | O | MongoDB `2dsphere` index (done), nearby query | 2 / 7 | Partial |
 | E5 | Area-wise distribution | O | Map and analytics | 7 / 8 | Planned |
 | E6 | Category-based markers | O | Marker styles per category | 7 | Planned |
 | E7 | Heatmap | B | Map layer | 7 | Planned |
@@ -116,10 +116,10 @@ Maps every requirement of the assignment brief (source: *PROJECT 01 — CivicPul
 | Requirement | Phase | Status |
 | --- | --- | --- |
 | 4 roles | 1 | Done |
-| 5 departments | 2 | Planned |
-| 100 issues | 2 | Planned |
-| 20 maintenance staff | 2 | Planned |
-| 30 sample locations | 2 | Planned |
+| 5 departments | 2 | Done |
+| 100 issues | 2 | Done |
+| 20 maintenance staff | 2 | Done |
+| 30 sample locations | 2 | Done |
 
 All seeded data is generated and labeled as sample data.
 
@@ -149,7 +149,7 @@ All seeded data is generated and labeled as sample data.
 | Complete source code | In progress |
 | Public GitHub repository | Created (public) |
 | Live deployment link | Planned (owner connects Vercel) |
-| Database design | Planned, `docs/database.md` in Phase 2 |
+| Database design | Done, `docs/database.md` |
 | API documentation | Started, `docs/api/README.md` |
 | README | Started |
 | Demo credentials for all four roles | Planned, Phase 3 (sample accounts only) |
