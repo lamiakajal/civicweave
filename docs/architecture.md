@@ -48,7 +48,7 @@ flowchart TD
 
 ## Authentication
 
-The web app uses same-origin, cookie-based sessions (BetterAuth, from Phase 3). No CORS configuration is needed and cookies are `HttpOnly`.
+The web app uses same-origin, cookie-based sessions through BetterAuth (`src/server/auth`). No CORS configuration is needed and cookies are `HttpOnly`. The role is stored only on the application profile and looked up per request, so a role change takes effect immediately and sign-up cannot choose a role. See `docs/security.md`.
 
 ### What would change for a native mobile app
 

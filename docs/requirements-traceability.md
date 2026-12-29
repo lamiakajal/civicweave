@@ -11,24 +11,24 @@ Maps every requirement of the assignment brief (source: *PROJECT 01 — CivicPul
 | ID | Requirement | Scope | Where it lives | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
 | R1 | Four roles: Admin, Department Manager, Maintenance Staff, Citizen | O | `src/domain/roles.ts` | 1 | Done |
-| R2 | Permission matrix per role | O | `src/domain/roles.ts` (role level), server services (scope level) | 1 / 3 | Partial |
-| R3 | Citizens manage only their own reports | O | Server service ownership checks, `/api/v1/issues` | 4 | Planned |
+| R2 | Permission matrix per role | O | `src/domain/roles.ts` (role level), `src/server/auth/access.ts`, `scope.ts` (scope level) | 1 / 3 | Done |
+| R3 | Citizens manage only their own reports | O | Scope rule `getIssueScope` (done), issue services and `/api/v1/issues` | 3 / 4 | Partial |
 | R4 | Staff update only assigned tasks | O | Server service assignment checks, `/api/v1/tasks` | 6 | Planned |
-| R5 | Managers manage only their own department's issues | O | Server service department-scope checks | 5 | Planned |
+| R5 | Managers manage only their own department's issues | O | Scope rule `getIssueScope` (done), issue services | 3 / 5 | Partial |
 | R6 | Only authorized users verify or close reports | O | `src/domain/issue.ts` transitions + server enforcement | 1 / 5 | Partial |
-| R7 | All critical permissions enforced on the server | O | `src/server/**`, Route Handlers | 3–6 | Planned |
+| R7 | All critical permissions enforced on the server | O | `src/server/auth/**`, Route Handlers | 3–6 | Partial |
 
 ## A. Authentication and authorization (brief §3A)
 
 | ID | Requirement | Scope | Where it lives | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
-| A1 | Registration and login | O | `/register`, `/login`, BetterAuth | 3 | Planned |
-| A2 | Role-based dashboards | O | `/dashboard` redirects by role | 3 | Planned |
-| A3 | Protected routes | O | Middleware plus server-side session checks | 3 | Planned |
-| A4 | Server-side authorization | O | `src/server/auth/**` | 3 | Planned |
-| A5 | User profile management | O | `/settings` | 3 | Planned |
-| A6 | Password security | O | BetterAuth password hashing, rate limiting | 3 | Planned |
-| A7 | Permission-based access control | O | `hasPermission` + scope guards | 3 | Planned |
+| A1 | Registration and login | O | `/register`, `/login`, BetterAuth | 3 | Done |
+| A2 | Role-based dashboards | O | `/dashboard`, content and scope by role | 3 | Done |
+| A3 | Protected routes | O | `src/middleware.ts` plus `requireUser` in the app layout | 3 | Done |
+| A4 | Server-side authorization | O | `src/server/auth/**`, `authenticateApi` | 3 | Done |
+| A5 | User profile management | O | `/settings`, `/api/v1/users/me` | 3 | Done |
+| A6 | Password security | O | BetterAuth password hashing, rate limiting, `docs/security.md` | 3 | Done |
+| A7 | Permission-based access control | O | `hasPermission`, `evaluateAccess`, `getIssueScope` | 3 | Done |
 
 ## B. Issue reporting (brief §3B)
 
@@ -92,7 +92,7 @@ Maps every requirement of the assignment brief (source: *PROJECT 01 — CivicPul
 | V1 | Advanced search and filtering, date range, priority filter | O | 5 | Planned |
 | V2 | Debounced search | O | 5 | Planned |
 | V3 | Sorting and server-side pagination | O | 5 | Planned |
-| V4 | Form validation (Zod, shared client and server) | O | 3–4 | Planned |
+| V4 | Form validation (Zod, shared client and server) | O | 3–4 | Partial |
 | V5 | Notification system | O | 9 | Planned |
 | V6 | Activity history | O | 5 / 9 | Planned |
 | V7 | Responsive dashboard | O | 1 → all | Partial |
@@ -128,8 +128,8 @@ All seeded data is generated and labeled as sample data.
 | Page | Route | Phase | Status |
 | --- | --- | --- | --- |
 | Landing | `/` | 1 | Done |
-| Login and registration | `/login`, `/register` | 3 | Planned |
-| Citizen dashboard | `/dashboard` | 3 | Planned |
+| Login and registration | `/login`, `/register` | 3 | Done |
+| Citizen dashboard | `/dashboard` | 3 | Done |
 | Create issue | `/report/new` | 4 | Planned |
 | My reports | `/reports` | 4 | Planned |
 | Issue details | `/issues/[id]` | 5 | Planned |
@@ -139,7 +139,7 @@ All seeded data is generated and labeled as sample data.
 | Admin dashboard | `/admin` | 6 | Planned |
 | Analytics dashboard | `/admin/analytics` | 8 | Planned |
 | User management | `/admin/users` | 6 | Planned |
-| Profile settings | `/settings` | 3 | Planned |
+| Profile settings | `/settings` | 3 | Done |
 
 ## Submission checklist (brief §10)
 
@@ -152,7 +152,7 @@ All seeded data is generated and labeled as sample data.
 | Database design | Done, `docs/database.md` |
 | API documentation | Started, `docs/api/README.md` |
 | README | Started |
-| Demo credentials for all four roles | Planned, Phase 3 (sample accounts only) |
+| Demo credentials for all four roles | Done (sample accounts; see README and `docs/security.md`) |
 
 ## Specification conflicts and how they were resolved
 
