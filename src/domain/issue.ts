@@ -111,3 +111,8 @@ const REFERENCE_PREFIX = "CW";
 export function formatReferenceCode(sequence: number): string {
   return `${REFERENCE_PREFIX}-${String(sequence).padStart(6, "0")}`;
 }
+
+/** Internal notes are for the people doing the work; citizens never see them. */
+export function canViewInternalNotes(role: Role): boolean {
+  return role !== "citizen";
+}
