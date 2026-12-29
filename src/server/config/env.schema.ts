@@ -1,0 +1,34 @@
+import { z } from "zod";
+
+export const serverEnvSchema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
+  MONGODB_URI: z
+    .string()
+    .regex(/^mongodb(\+srv)?:\/\//, "must start with mongodb:// or mongodb+srv://")
+    .optional(),
+  MONGODB_DB_NAME: z.string().min(1).default("civicweave"),
+  BETTER_AUTH_SECRET: z.string().min(32, "must be at least 32 characters").optional(),
+  BETTER_AUTH_URL: z.string().url().optional(),
+});
+
+export type ServerEnv = z.infer<typeof serverEnvSchema>;
+
+/**
+ * Validates raw environment variables. Blank values (e.g. `MONGODB_URI=`) count
+ * as unset. Error messages list field names and rules only, never the values,
+ * so a bad secret cannot leak into logs.
+ */
+export function parseServerEnv(raw: Record<string, string | undefined>): ServerEnv {
+  const cleaned = Object.fromEntries(
+    Object.entries(raw).map(([key, value]) => [key, value === "" ? undefined : value]),
+  );
+  const result = serverEnvSchema.safeParse(cleaned);
+  if (!result.success) {
+    const problems = result.error.issues
+      .map((issue) => `${issue.path.join(".") || "env"}: ${issue.message}`)
+      .join("; ");
+    throw new Error(`Invalid environment configuration (${problems})`);
+  }
+  return result.data;
+}
