@@ -84,12 +84,12 @@ export default function HomePage() {
             <h1 className="text-4xl font-bold sm:text-5xl lg:text-6xl">{brand.tagline}</h1>
             <p className="max-w-xl text-lg text-muted-foreground">{brand.description}</p>
             <div className="flex flex-wrap gap-3">
-              <Link href="#how-it-works" className={buttonVariants({ size: "lg" })}>
-                See how it works
+              <Link href="/register" className={buttonVariants({ size: "lg" })}>
+                Get started
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-              <Link href="/project" className={buttonVariants({ size: "lg", variant: "outline" })}>
-                Project status
+              <Link href="#how-it-works" className={buttonVariants({ size: "lg", variant: "outline" })}>
+                See how it works
               </Link>
             </div>
           </div>

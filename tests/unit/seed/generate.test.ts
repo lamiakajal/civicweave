@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { ISSUE_STATUSES, isPlausibleCoordinates, haversineDistanceMeters } from "@/domain";
 import { canTransition } from "@/domain/issue";
-import { DEMO_EMAILS, generateSeedData, summarizeSeedData } from "@/server/seed/generate";
+import { DEMO_EMAILS } from "@/config/demo";
+import { generateSeedData, summarizeSeedData } from "@/server/seed/generate";
 
 const data = generateSeedData();
 

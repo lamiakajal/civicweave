@@ -51,12 +51,35 @@ Liveness check. No authentication.
 
 Readiness check. No authentication. Returns `{ "data": { "database": "not_configured" } }` when `MONGODB_URI` is unset, `{ "data": { "database": "ok" } }` when the database answers a ping, and a `503 service_unavailable` error when it does not. Connection details are never returned.
 
+### `GET /api/v1/users/me`
+
+Returns the signed-in user's profile. Requires a session.
+
+```json
+{ "data": { "id": "…", "name": "Demo Citizen", "email": "citizen.demo@sample.civicweave.test", "role": "citizen", "departmentName": null } }
+```
+
+Errors: `401 unauthenticated`.
+
+### `PATCH /api/v1/users/me`
+
+Updates the display name. Role and email cannot be changed here. Requires a session; requests whose `Origin` header names another site are rejected with `403 forbidden`.
+
+```json
+{ "name": "Amara Costa" }
+```
+
+Errors: `400 bad_request` (not JSON), `401 unauthenticated`, `403 forbidden`, `422 validation_failed` with `details` per field.
+
+### Authentication endpoints (`/api/auth/*`)
+
+Sign-up, sign-in, sign-out, session and password change are provided by BetterAuth under `/api/auth`, outside the `/api/v1` namespace because the library owns that path. The web app uses them through the BetterAuth client.
+
 ## Planned
 
 | Area | Endpoints | Phase |
 | --- | --- | --- |
-| Authentication | Handled by BetterAuth under `/api/auth/*` (library-owned path) | 3 |
-| Users | `GET/PATCH /users/me`, admin user management | 3 / 6 |
+| Users | Admin user management | 6 |
 | Departments | CRUD and deactivate | 6 |
 | Issues | `POST/GET /issues`, `GET /issues/{id}`, `POST /issues/{id}/status`, `/priority`, `/assign`, `/feedback`, `GET /issues/{id}/history`, `GET /issues/nearby` | 4–5 |
 | Tasks | `GET /tasks`, `PATCH /tasks/{id}`, notes and completion photos | 6 |

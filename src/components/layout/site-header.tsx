@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { publicNav } from "@/config/navigation";
+import { authNav, publicNav } from "@/config/navigation";
+import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
@@ -25,8 +26,14 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <Link href={authNav.signIn.href} className={`${buttonVariants({ variant: "ghost", size: "sm" })} hidden md:inline-flex`}>
+            {authNav.signIn.label}
+          </Link>
+          <Link href={authNav.register.href} className={`${buttonVariants({ size: "sm" })} hidden md:inline-flex`}>
+            {authNav.register.label}
+          </Link>
           <ThemeToggle />
-          <MobileNav items={publicNav} />
+          <MobileNav items={[...publicNav, authNav.signIn, authNav.register]} />
         </div>
       </Container>
     </header>

@@ -4,7 +4,7 @@
 
 CivicWeave is a full-stack civic issue reporting and community operations platform. Citizens report public infrastructure problems; city departments and maintenance teams verify, assign, track and resolve them in one shared workflow.
 
-> **Status: early development (Phase 2 of 11).** The foundation, design system, shared business rules, database models and sample data are in place. Authentication, reporting, the map and analytics arrive phase by phase. See the [roadmap](docs/roadmap.md) and the [requirements traceability](docs/requirements-traceability.md) for exactly what is finished.
+> **Status: early development (Phase 3 of 11).** The foundation, design system, shared business rules, database, sample data and authentication are in place. Reporting, issue management, the map and analytics arrive phase by phase. See the [roadmap](docs/roadmap.md) and the [requirements traceability](docs/requirements-traceability.md) for exactly what is finished.
 >
 > All data in this project is generated sample data. It is not real city data, and the project is not affiliated with any government.
 
@@ -33,11 +33,13 @@ Issue workflow: `Submitted → Under Review → Assigned → In Progress → Res
 - Environment validation, security headers, robots and sitemap
 - MongoDB models and indexes (departments, profiles, locations, issues, status history, tasks, feedback) with a documented [database design](docs/database.md)
 - A deterministic seed script that loads 120 generated issues, 5 departments, 25 maintenance staff and 30 locations
+- Registration, sign-in and sign-out with BetterAuth; protected routes; server-enforced role permissions and data scope (see [`docs/security.md`](docs/security.md))
+- A signed-in application shell with a role-aware dashboard (real counts from the database) and profile settings
 - Linting, formatting, tests and a CI workflow
 
 ## Tech stack
 
-Next.js (App Router), React, TypeScript, Tailwind CSS, MongoDB with Mongoose, Zod, Vitest, ESLint, Prettier. Planned: BetterAuth, Leaflet with OpenStreetMap, Recharts. See [`docs/decisions.md`](docs/decisions.md) for the reasoning and trade-offs.
+Next.js (App Router), React, TypeScript, Tailwind CSS, MongoDB with Mongoose, BetterAuth, Zod, Vitest, ESLint, Prettier. Planned: Leaflet with OpenStreetMap, Recharts. See [`docs/decisions.md`](docs/decisions.md) for the reasoning and trade-offs.
 
 ## Architecture
 
@@ -81,6 +83,17 @@ npm run db:seed
 
 Use `npm run db:seed:reset` to clear this app's collections and reload the data.
 
+### Authentication and demo accounts
+
+1. Generate a secret and set `BETTER_AUTH_SECRET` in `.env.local` (`openssl rand -base64 32`, or any random string of 32+ characters). Keep `BETTER_AUTH_URL=http://localhost:3000`.
+2. Everyone who registers is a Citizen. To try the other roles, choose a demo password (12+ characters), set it as `NEXT_PUBLIC_DEMO_PASSWORD`, and run:
+
+```bash
+npm run db:seed:demo
+```
+
+The sign-in page then offers one-click fill-in for the four demo accounts (Citizen, Maintenance Staff, Department Manager, Admin). The demo password is visible to every visitor by design, so use it only with sample data and never reuse a real password.
+
 ### Scripts
 
 | Command | Purpose |
@@ -92,11 +105,12 @@ Use `npm run db:seed:reset` to clear this app's collections and reload the data.
 | `npm test` | Unit tests (Vitest) |
 | `npm run check` | Lint, typecheck and tests together |
 | `npm run db:seed` / `npm run db:seed:reset` | Load or reload generated sample data |
+| `npm run db:seed:demo` | Create sign-in accounts for the four demo profiles |
 | `npm run format` | Format with Prettier |
 
 ### Environment variables
 
-See [`.env.example`](.env.example). `MONGODB_URI` is needed for database features and the seed, `BETTER_AUTH_*` becomes required in Phase 3; `NEXT_PUBLIC_APP_URL` sets canonical URLs and the sitemap.
+See [`.env.example`](.env.example). `MONGODB_URI` is needed for database features and the seed, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` are needed for sign-in; `NEXT_PUBLIC_APP_URL` sets canonical URLs and the sitemap.
 
 ## Deployment
 
