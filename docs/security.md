@@ -25,6 +25,20 @@ What is implemented, what is deliberately not, and where each protection lives.
 - All input is validated with Zod; error responses contain no stack traces or connection details.
 - Security headers: `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`.
 
+## Photo uploads
+
+- Only signed-in citizens can upload. The file type is decided from the file's first bytes (JPEG, PNG, WebP); names and browser-reported types are ignored. SVG and other formats are rejected. Size limit 4 MB, plus per-user rate limits.
+- The browser resizes and re-encodes photos before uploading, which also removes embedded metadata such as the camera's GPS position.
+- A report can only attach uploads recorded for its author that are not yet attached, so a client cannot point a report at an arbitrary URL.
+- Photos in production are stored on Vercel Blob with an unguessable random URL. Anyone who has a URL can open the photo; there are no per-user permissions on the files themselves. Do not put sensitive photos in a demo deployment.
+- Local-disk storage is development only and the file route returns 404 in production.
+
+## Visibility rules
+
+- A person only sees issues inside their scope (own reports, own department, assigned work, or all for admins). A missing issue and an out-of-scope issue both return "not found".
+- Internal notes in the history are hidden from citizens, who also see roles instead of staff names.
+- The "similar reports nearby" check shows title, status and distance of other open reports, never who reported them.
+
 ## Demo accounts
 
 Demo accounts share one password (`NEXT_PUBLIC_DEMO_PASSWORD`), which every visitor can see. They exist for a sample deployment with generated data only. Do not reuse a real password, and do not point a demo deployment at real data. The script refuses to run when `NODE_ENV` is `production` and refuses to adopt a pre-existing account that uses a demo email.

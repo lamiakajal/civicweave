@@ -31,6 +31,7 @@ erDiagram
 | `status_history` | Append-only audit trail of every status change | `issueId`, `fromStatus`, `toStatus`, `actorId`, `actorRole`, `note`, `internal` |
 | `tasks` | Maintenance work for an assigned issue | `issueId`, `assigneeId`, `assignedById`, `status`, `notes[]` |
 | `feedback` | Citizen rating after resolution, one per issue | `issueId` (unique), `citizenId`, `rating` 1–5 |
+| `uploads` | One record per stored photo; a report can attach only its author's unattached uploads | `uploaderId`, `url`, `contentType`, `sizeBytes`, `attachedIssueId` |
 | `counters` | Atomic sequences, used for public reference numbers (`CW-000042`) | `_id`, `seq` |
 
 ## Design decisions
@@ -40,6 +41,7 @@ erDiagram
 - **Reports are routed on creation.** A new issue gets the default department for its category (`src/domain/department.ts`); a manager can reassign it. That is what lets a manager see "their department's" submitted issues.
 - **Internal notes.** History and task notes carry an `internal` flag. Citizen-facing queries must filter `internal: false`.
 - **Coordinates.** Stored as GeoJSON `[longitude, latitude]` and validated with `isPlausibleCoordinates` (range check, and rejects exactly 0,0). A `2dsphere` index powers nearby-issue and duplicate lookups.
+- **Photos.** Files live in Vercel Blob (production) or a local `.uploads` folder (development); the database stores only metadata. Orphaned files (uploaded but never attached to a report) are not deleted yet; a cleanup job is a known limitation.
 - **Time.** All dates are stored in UTC.
 
 ## Indexes
@@ -56,6 +58,7 @@ erDiagram
 | `status_history` | `issueId, createdAt` | Issue timeline |
 | `tasks` | `assigneeId, status`; `departmentId, status` | Workload views |
 | `user_profiles` | `role, departmentId, active`; partial unique `authUserId` | Team lists, auth linking |
+| `uploads` | `uploaderId, attachedIssueId, createdAt` | Upload limits, attaching photos |
 
 ## Sample data
 
