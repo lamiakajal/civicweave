@@ -10,8 +10,8 @@ export interface RoadmapPhase {
 /** Mirrors docs/roadmap.md. Update both together when a phase ships. */
 export const roadmap: readonly RoadmapPhase[] = [
   { id: 1, title: "Foundation and design system", summary: "Project setup, theme, shared domain rules, CI.", status: "done" },
-  { id: 2, title: "Database and sample data", summary: "MongoDB models and a seed with 100+ sample issues.", status: "next" },
-  { id: 3, title: "Authentication and roles", summary: "Registration, login, protected routes, server-side authorization.", status: "planned" },
+  { id: 2, title: "Database and sample data", summary: "MongoDB models and a seed with 100+ sample issues.", status: "done" },
+  { id: 3, title: "Authentication and roles", summary: "Registration, login, protected routes, server-side authorization.", status: "next" },
   { id: 4, title: "Citizen reporting", summary: "Report form, photo upload, GPS, My Reports.", status: "planned" },
   { id: 5, title: "Issue management", summary: "Verification, priority, assignment, status history.", status: "planned" },
   { id: 6, title: "Departments and teams", summary: "Department admin, staff tasks and workload.", status: "planned" },
@@ -25,7 +25,8 @@ export const roadmap: readonly RoadmapPhase[] = [
 export const techStack: readonly { group: string; items: readonly string[] }[] = [
   { group: "Application", items: ["Next.js (App Router)", "React", "TypeScript"] },
   { group: "Interface", items: ["Tailwind CSS", "Light, dark and system themes"] },
-  { group: "Data and auth (planned)", items: ["MongoDB with Mongoose", "BetterAuth", "Zod validation"] },
+  { group: "Data", items: ["MongoDB with Mongoose", "Zod validation"] },
+  { group: "Authentication (planned)", items: ["BetterAuth"] },
   { group: "Maps and charts (planned)", items: ["Leaflet with OpenStreetMap", "Recharts"] },
   { group: "Quality", items: ["Vitest", "ESLint", "Prettier", "GitHub Actions"] },
 ];
