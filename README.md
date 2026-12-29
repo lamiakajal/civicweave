@@ -1,0 +1,99 @@
+# CivicWeave
+
+**From community reports to city action.**
+
+CivicWeave is a full-stack civic issue reporting and community operations platform. Citizens report public infrastructure problems; city departments and maintenance teams verify, assign, track and resolve them in one shared workflow.
+
+> **Status: early development (Phase 1 of 11).** The foundation, design system and shared business rules are in place. Authentication, reporting, the map and analytics arrive phase by phase. See the [roadmap](docs/roadmap.md) and the [requirements traceability](docs/requirements-traceability.md) for exactly what is finished.
+>
+> All data in this project is generated sample data. It is not real city data, and the project is not affiliated with any government.
+
+## Product preview
+
+Screenshots, an optimized demo GIF and a link to the hosted demo video are added in the final documentation phase, captured from the finished running app (see [`docs/media`](docs/media/README.md)). No mock-ups are used in the meantime.
+
+## What it will do
+
+| Role | Capabilities |
+| --- | --- |
+| Citizen | Register, report issues with photo, address and GPS, track progress, give feedback after resolution |
+| Department Manager | Verify reports, set priority, assign work to staff, review completed tasks, watch team workload (own department only) |
+| Maintenance Staff | See assigned tasks, update status, add notes and completion photos, mark work done (assigned tasks only) |
+| Admin | Manage users and departments, monitor all issues, view system-wide analytics |
+
+Issue workflow: `Submitted → Under Review → Assigned → In Progress → Resolved → Closed`, with the responsible user and time recorded for every change.
+
+### Implemented so far
+
+- Next.js App Router project with TypeScript (strict) and Tailwind CSS v4
+- Brand design system: Deep Navy `#0B1220` and Teal `#14B8A6`, Light, Dark and System themes, accessible focus and reduced-motion handling
+- Responsive landing page and a public project status page
+- Shared, unit-tested domain rules: roles and permission matrix, issue workflow transitions, categories, priorities, GPS validation and distance helpers
+- Versioned API conventions with a consistent response envelope and `GET /api/v1/health`
+- Environment validation, security headers, robots and sitemap
+- Linting, formatting, tests and a CI workflow
+
+## Tech stack
+
+Next.js (App Router), React, TypeScript, Tailwind CSS, Zod, Vitest, ESLint, Prettier. Planned: MongoDB with Mongoose, BetterAuth, Leaflet with OpenStreetMap, Recharts. See [`docs/decisions.md`](docs/decisions.md) for the reasoning and trade-offs.
+
+## Architecture
+
+One repository, one Next.js application, one Vercel project. UI components, shared domain rules and server-only code live in separate folders, with ESLint rules and `server-only` guarding the boundaries. See [`docs/architecture.md`](docs/architecture.md), including what would change for a future native mobile client.
+
+```text
+src/
+  app/          routes, layouts and versioned Route Handlers (api/v1)
+  components/   reusable UI and client behavior
+  domain/       pure business rules shared by UI and server
+  config/       brand, site and navigation configuration
+  lib/          small helpers
+  server/       server-only code: database, auth, validation, HTTP helpers
+tests/          unit and integration tests
+docs/           architecture, decisions, API, roadmap, traceability
+```
+
+## Getting started
+
+Requirements: Node.js 20.9 or newer (22 recommended, see `.nvmrc`) and npm.
+
+```bash
+npm install
+cp .env.example .env.local   # on Windows PowerShell: Copy-Item .env.example .env.local
+npm run dev
+```
+
+Open <http://localhost:3000>. The current phase needs no database or secrets. `.env.local` is ignored by Git; never commit real credentials.
+
+### Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check |
+| `npm test` | Unit tests (Vitest) |
+| `npm run check` | Lint, typecheck and tests together |
+| `npm run format` | Format with Prettier |
+
+### Environment variables
+
+See [`.env.example`](.env.example). `MONGODB_URI` and `BETTER_AUTH_*` become required in Phases 2 and 3; `NEXT_PUBLIC_APP_URL` sets canonical URLs and the sitemap.
+
+## Deployment
+
+The app is designed for Vercel: import the GitHub repository as one project, set the environment variables listed above, and use `main` as the production branch. Branches get preview deployments. Step-by-step instructions are completed in the documentation phase.
+
+## Project workflow
+
+Phase 1 lives on `main`. Each later phase is built on its own branch (`phase-N/<topic>`), with small, meaningful commits and a pull request merged into `main`. Branches are kept. See [CONTRIBUTING.md](CONTRIBUTING.md) and [`.github/phases`](.github/phases/README.md).
+
+## Known limitations
+
+- Early build: most product features are not implemented yet (see the roadmap).
+- No license has been chosen yet; until one is added, all rights are reserved by the author.
+
+## Author
+
+Created by [Lamia Kajal](https://github.com/lamiakajal).
