@@ -10,6 +10,8 @@ export const serverEnvSchema = z.object({
   MONGODB_DB_NAME: z.string().min(1).default("civicweave"),
   BETTER_AUTH_SECRET: z.string().min(32, "must be at least 32 characters").optional(),
   BETTER_AUTH_URL: z.string().url().optional(),
+  // Optional. Shared password of the demo accounts; shown to visitors by design.
+  NEXT_PUBLIC_DEMO_PASSWORD: z.string().min(12, "must be at least 12 characters").optional(),
   // Optional: where the sample data is scattered. Defaults live in the seed generator.
   SEED_CENTER_LAT: z.coerce.number().min(-90).max(90).optional(),
   SEED_CENTER_LNG: z.coerce.number().min(-180).max(180).optional(),

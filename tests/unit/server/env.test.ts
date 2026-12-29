@@ -43,4 +43,9 @@ describe("server environment", () => {
     expect(env.SEED_RADIUS_KM).toBe(4);
     expect(() => parseServerEnv({ SEED_CENTER_LAT: "123" })).toThrow(/SEED_CENTER_LAT/);
   });
+
+  it("requires a demo password of at least 12 characters when one is set", () => {
+    expect(parseServerEnv({ NEXT_PUBLIC_DEMO_PASSWORD: "twelve-chars!" }).NEXT_PUBLIC_DEMO_PASSWORD).toBeDefined();
+    expect(() => parseServerEnv({ NEXT_PUBLIC_DEMO_PASSWORD: "short" })).toThrow(/NEXT_PUBLIC_DEMO_PASSWORD/);
+  });
 });
